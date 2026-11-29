@@ -1,4 +1,4 @@
-﻿# GPTQ-INT4 perplexity diagnosis (Llama-3.2-1B, NNCF 3.4.0 / OV 2026.4.1)
+# GPTQ-INT4 perplexity diagnosis (Llama-3.2-1B, NNCF 3.4.0 / OV 2026.4.1)
 All scripts/logs in diag\. Numbers below are copied from the logs named.
 
 ## Step 1 - per-token analysis (pertoken_analysis.py -> pertoken_analysis.log, prefix_test.log)
@@ -39,7 +39,7 @@ Weights dequantized by constant-folding each MatMul's weight subgraph from the O
 - maxerr_check.log: same defect, layers.1.mlp.down_proj max abs err 0.883, worst column again 2558. So the corruption is NOT specific to wikitext2 calibration data.
 
 ### Extra targeted test: surgical patch (models\ov-gptq-int4-l1down-rtn, diag\patch_l1down.py)
-This is not a rebuild. It is the baseline GPTQ IR with only layers.1.mlp.down_proj replaced by the RTN-INT4 dequantized weight, stored as an fp16 constant: 1 of 112 matrices, about 0.3% extra bin size. Why: steps 1-2 pinned the failure to that one matrix.
+This is not a rebuild. It is the baseline GPTQ IR with only layers.1.mlp.down_proj replaced by the RTN-INT4 dequantized weight, stored as an fp16 constant: 1 of 112 matrices; openvino_model.bin grows from 765,067,477 to 789,971,157 bytes (+24.9 MB, +3.3%; an earlier version of this note said 0.3%, which was wrong). A pure-INT4 version with the RTN codes and scales copied in (models\ov-gptq-int4-l1down-rtn-int4, diag\graft_l1down_int4.py) has the same weight values and the same 765,067,477-byte size as the other INT4 models. Why: steps 1-2 pinned the failure to that one matrix.
 - lm-eval wikitext word_perplexity @2048: **14.86** (byte_ppl 1.6564, bpb 0.7280), vs GPTQ 423.7, RTN 15.59, AWQ 14.89, FP16 12.89.
 - So the other 111 GPTQ matrices are fine, and GPTQ minus this defect is at least as good as AWQ on this metric.
 - Caveat: in the patched matrix the weight is fp16 holding RTN-quantized values, not packed int4. Accuracy is equivalent to RTN for that matrix, but the bin is not int4-packed there.

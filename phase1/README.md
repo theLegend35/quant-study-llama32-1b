@@ -20,6 +20,7 @@ Hardware used for Phase 1: Dell Inspiron, Intel Core Ultra 7 155H, Intel Arc int
 - `scripts/`: the run scripts (`run_full.ps1`, `run_ext.ps1`, `run_gptq_v2.ps1`, `run_pplsweep.ps1`, and `run_samples.ps1`, the Nov 2026 re-run with `--log_samples` used for the paired tests), the speed benchmarks (`speed.py`, `speed_lora.py`), and the sanity checks.
 - `results/`: the lm-eval result JSONs for each OpenVINO model, plus the speed JSONs. The raw progress logs are left out.
 - `diag/`: the INT4 GPTQ diagnosis scripts and notes (see `diag/FINDINGS.md`).
+- `diag/graft_l1down_int4.py`, `graft_verify.py`, `graft_inspect.py` (+ logs): build and check the pure-INT4 patched GPTQ IR (GPTQ INT4 with `layers.1.mlp.down_proj` replaced by its RTN INT4 codes and scales; 765,067,477 bytes, same graph as RTN/GPTQ). `scripts/run_patched.ps1` ran the patched-model accuracy evaluation with `--log_samples`; `scripts/keep_awake2.ps1` keeps Windows awake during runs (it cannot block an explicit sleep request).
 - `requirements-lock.txt`: the exact package versions in the laptop venv.
 
 The models were exported with `optimum-cli export openvino` (see `scripts/run_gptq_v2.ps1` for an example). The OpenVINO model folders are not included.

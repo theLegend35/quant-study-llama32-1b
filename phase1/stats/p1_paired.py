@@ -6,7 +6,9 @@
 Input: a zip (or a directory) of lm-eval --log_samples reruns, with folders
   <model>-full  (arc_easy, arc_challenge, hellaswag, winogrande)
   <model>-qa    (piqa, boolq)
-for model in fp16, rtn-int8, rtn-int4, gptq-int4, awq-int4.
+for model in fp16, rtn-int8, rtn-int4, gptq-int4, awq-int4, gptq-int4-l1down-rtn.
+gptq-int4-l1down-rtn is the default GPTQ IR with layers.1.mlp.down_proj replaced
+by its RTN INT4 values (diagnostic model; see PREREGISTRATION_patched_gptq.md).
 
 The per-question metric matches the paper: acc_norm for ARC-Challenge,
 ARC-Easy, HellaSwag and PIQA; acc for WinoGrande and BoolQ. Aggregates
@@ -23,10 +25,15 @@ Method matches lora/stats/paired_bootstrap.py (Phase 2 appendix):
   (smallest p = 2/10,001 ≈ 0.0002). 95% CI = percentile interval.
   Exact two-sided McNemar (binomial on discordant pairs), per task and
   pooled over all questions (pooled is question-weighted, so HellaSwag
-  dominates). Holm step-down over the seven Phase 1 comparisons listed
-  below (all seven are in the family; there is no secondary comparison).
+  dominates). Holm step-down over the ten Phase 1 comparisons listed
+  below. The family was 7 before the patched-GPTQ run; the three patched
+  comparisons were added by pre-registration (PREREGISTRATION_patched_gptq.md)
+  before that run's results existed. Bootstrap indices are drawn once, before
+  any comparison, so the seven original differences, CIs and raw p-values are
+  unchanged; only their Holm-adjusted p-values move.
+  Secondary (descriptive, outside the family): patched GPTQ INT4 vs FP16.
 
-Comparisons (Holm family of 7):
+Comparisons (Holm family of 10):
   RTN INT8 vs FP16
   RTN INT4 vs FP16
   GPTQ INT4 vs FP16
@@ -34,6 +41,9 @@ Comparisons (Holm family of 7):
   AWQ INT4 vs RTN INT4
   GPTQ INT4 vs RTN INT4
   AWQ INT4 vs GPTQ INT4
+  Patched GPTQ INT4 vs RTN INT4
+  AWQ INT4 vs patched GPTQ INT4
+  Patched GPTQ INT4 vs GPTQ INT4
 
 Does not write the 46 MB sample zip; optionally writes a compact
 per-question correctness CSV.
@@ -98,8 +108,11 @@ PAPER_DISPLAY = {
         winogrande="0.6085", boolq="0.5963", piqa="0.7350",
     ),
 }
-MODELS = ["fp16", "rtn-int8", "rtn-int4", "gptq-int4", "awq-int4"]
-# Holm family of 7. Order is vs-FP16 first, then INT4-method contrasts.
+# Patched GPTQ was not in the original paper tables; its sample means are checked
+# against its own results JSON only.
+PAPER_DISPLAY["gptq-int4-l1down-rtn"] = None
+MODELS = ["fp16", "rtn-int8", "rtn-int4", "gptq-int4", "awq-int4", "gptq-int4-l1down-rtn"]
+# Holm family of 10 (7 original + 3 pre-registered patched-GPTQ contrasts).
 FAMILY = [
     ("RTN INT8 vs FP16", "rtn-int8", "fp16"),
     ("RTN INT4 vs FP16", "rtn-int4", "fp16"),
@@ -108,6 +121,12 @@ FAMILY = [
     ("AWQ INT4 vs RTN INT4", "awq-int4", "rtn-int4"),
     ("GPTQ INT4 vs RTN INT4", "gptq-int4", "rtn-int4"),
     ("AWQ INT4 vs GPTQ INT4", "awq-int4", "gptq-int4"),
+    ("Patched GPTQ INT4 vs RTN INT4", "gptq-int4-l1down-rtn", "rtn-int4"),
+    ("AWQ INT4 vs patched GPTQ INT4", "awq-int4", "gptq-int4-l1down-rtn"),
+    ("Patched GPTQ INT4 vs GPTQ INT4", "gptq-int4-l1down-rtn", "gptq-int4"),
+]
+SECONDARY = [
+    ("Patched GPTQ INT4 vs FP16", "gptq-int4-l1down-rtn", "fp16"),
 ]
 B = 10000
 RNG_SEED = 20261119
@@ -287,7 +306,7 @@ def main():
             if "." in displayed:
                 whole, frac = displayed.split(".")
                 displayed = whole + "." + frac.ljust(4, "0")
-            expected = PAPER_DISPLAY[model][t]
+            expected = None if PAPER_DISPLAY[model] is None else PAPER_DISPLAY[model][t]
             json_diff = None if jv is None else float(exact - jv)
             paper_check[model][t] = dict(
                 metric=metric, n=int(aligned[t].size), n_correct=int(aligned[t].sum()),
@@ -296,7 +315,7 @@ def main():
             )
             if jv is not None and abs(exact - jv) > 1e-12:
                 mismatches.append(f"{model} {t}: sample mean {exact} != results JSON {jv}")
-            if displayed != expected:
+            if expected is not None and displayed != expected:
                 mismatches.append(
                     f"{model} {t}: displayed {displayed} != paper {expected} (exact {exact})"
                 )
@@ -307,7 +326,8 @@ def main():
             print(" ", row)
         sys.exit(1)
 
-    print("verification: sample means match rerun results JSONs and the paper tables")
+    print("verification: sample means match rerun results JSONs and the paper tables "
+          "(patched GPTQ: results JSON only)")
     for model in MODELS:
         for t in TASKS:
             c = paper_check[model][t]
@@ -385,6 +405,18 @@ def main():
                   f"[{bt['lo']:+.4f}, {bt['hi']:+.4f}] p={bt['p']:.4f}  "
                   f"McN {mt['a_only']}/{mt['b_only']} p={mt['p']:.4g}")
 
+    secondary = []
+    print("\nSECONDARY (descriptive, outside the Holm family)")
+    for name, a, b in SECONDARY:
+        r = boot(a, b); r4 = boot(a, b, tasks=four)
+        X = np.concatenate([cell[a][t] for t in TASKS])
+        Y = np.concatenate([cell[b][t] for t in TASKS])
+        m = mcn(X, Y)
+        secondary.append(dict(name=name, a=a, b=b, **r, four_task=r4, mcnemar_pooled=m,
+                              per_task={t: dict(**boot_task(a, b, t), mcnemar=mcn(cell[a][t], cell[b][t])) for t in TASKS}))
+        print(f"  {name:28s} {r['diff']:+.4f} [{r['lo']:+.4f}, {r['hi']:+.4f}] p_boot={r['p']:.4f}  "
+              f"McN {m['a_only']}/{m['b_only']} p={m['p']:.4g}")
+
     # agreement extras (useful for INT8 vs FP16)
     agreement = {}
     for name, a, b in FAMILY:
@@ -416,9 +448,10 @@ def main():
             mcnemar="exact binomial, two-sided; pooled is question-weighted",
             holm_family=[n for n, _, _ in FAMILY],
             holm_family_size=len(FAMILY),
-            holm_note="Holm step-down over all seven Phase 1 comparisons "
-                      "(four methods vs FP16, and the three INT4-method contrasts). "
-                      "No comparison is left outside the family.",
+            holm_note="Holm step-down over ten Phase 1 comparisons: the original seven "
+                      "(four methods vs FP16, three INT4-method contrasts) plus three "
+                      "pre-registered patched-GPTQ contrasts. Patched GPTQ vs FP16 is "
+                      "secondary (outside the family).",
             source=str(src),
             method="same as lora/stats/paired_bootstrap.py (Phase 2 appendix)",
         ),
@@ -427,6 +460,7 @@ def main():
         "four_task_avg": {m: four_avg(m) for m in MODELS},
         "paper_check": paper_check,
         "main": main_rows,
+        "secondary": secondary,
         "per_task": per_task,
         "agreement": agreement,
         "doc_id_aligned": True,
