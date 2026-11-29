@@ -1,0 +1,25 @@
+﻿
+
+TimeCreated : 11/28/2026 10:48:16 PM
+Id          : 2004
+Message     : Windows successfully diagnosed a low virtual memory condition. The following programs consumed the most 
+              virtual memory: wlanext.exe (5468) consumed 17985392640 bytes, mc-fw-host.exe (25344) consumed 
+              6597914624 bytes, and node.exe (26876) consumed 2649378816 bytes.
+
+TimeCreated : 11/28/2026 10:42:43 PM
+Id          : 2004
+Message     : Windows successfully diagnosed a low virtual memory condition. The following programs consumed the most 
+              virtual memory: wlanext.exe (5468) consumed 17977974784 bytes, mc-fw-host.exe (25344) consumed 
+              6530764800 bytes, and CrossDeviceService.exe (21216) consumed 2522492928 bytes.
+
+
+
+
+Name           ProcessId CreationDate           PrivGB
+----           --------- ------------           ------
+wlanext.exe         5468 11/11/2026 8:55:24 PM    16.8
+mc-fw-host.exe     25344 11/25/2026 10:06:29 AM    7.3
+mc-fw-host.exe     35652 11/25/2026 10:07:20 AM      0
+
+
+available MB 498, pages/sec 5963, page reads/sec 501, committed 65.22 GB of 68.14 GB limit, Memory Compression 15.3% CPU at 22:57 CST 2026-11-28

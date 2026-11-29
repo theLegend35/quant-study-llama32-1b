@@ -1,0 +1,20 @@
+t,provider,id,msg
+2026-11-25T19:23:01,Microsoft-Windows-WindowsUpdateClient,26,Windows Update successfully found 1 updates.
+2026-11-25T19:58:57,Microsoft-Windows-Kernel-Power,187,User-mode process attempted to change the system state by calling SetSuspendState or SetSystemPowerState APIs.
+2026-11-25T19:58:57,Microsoft-Windows-Kernel-Power,566,The system session has transitioned from 347 to 348. | Reason InputHid 
+2026-11-25T19:59:00,Microsoft-Windows-WindowsUpdateClient,43,Installation Started: Windows has started installing the following update: 9PLM9XGG6VKS-OpenAI.Codex
+2026-11-25T19:59:01,Microsoft-Windows-Kernel-Power,42,The system is entering sleep. | Sleep Reason: Application API
+2026-11-25T19:59:01,Microsoft-Windows-WindowsUpdateClient,20,Installation Failure: Windows failed to install the following update with error 0x80073D02: 9PLM9XGG6VKS-OpenAI.Codex.
+2026-11-25T19:59:03,Microsoft-Windows-Kernel-Power,107,The system has resumed from sleep.
+2026-11-25T23:16:10,Microsoft-Windows-Kernel-Power,566,The system session has transitioned from 348 to 349. | Reason SxTransition 
+2026-11-25T23:16:10,Microsoft-Windows-Kernel-Power,506,"The system is entering Modern Standby  | Reason: Sleep, Hibernate, or Shutdown."
+2026-11-25T23:16:13,Microsoft-Windows-Kernel-Power,507,The system is exiting Modern Standby  | Reason: Resume from Hibernate.
+2026-11-25T23:16:13,Microsoft-Windows-Kernel-Power,566,The system session has transitioned from 349 to 351. | Reason WinRT 
+2026-11-25T23:32:10,Microsoft-Windows-WindowsUpdateClient,26,Windows Update successfully found 11 updates.
+2026-11-25T23:32:29,Microsoft-Windows-WindowsUpdateClient,26,Windows Update successfully found 25 updates.
+2026-11-25T23:32:49,Microsoft-Windows-WindowsUpdateClient,26,Windows Update successfully found 51 updates.
+2026-11-25T23:33:10,Microsoft-Windows-WindowsUpdateClient,26,Windows Update successfully found 45 updates.
+2026-11-25T23:33:28,Microsoft-Windows-WindowsUpdateClient,26,Windows Update successfully found 3 updates.
+2026-11-25T23:35:20,Microsoft-Windows-WindowsUpdateClient,26,Windows Update successfully found 3 updates.
+2026-11-25T23:35:20,Microsoft-Windows-WindowsUpdateClient,44,Windows Update started downloading an update.
+2026-11-25T23:35:29,Microsoft-Windows-WindowsUpdateClient,41,An update was downloaded.

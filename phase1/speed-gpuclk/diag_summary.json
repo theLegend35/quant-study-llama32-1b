@@ -1,0 +1,289 @@
+[
+ {
+  "round": 6,
+  "model": "awq-int4",
+  "condition": "normal round",
+  "tps": 64.05,
+  "cpu_sys": 21.1,
+  "gpu_mhz": 2250.0,
+  "gpu_tdp_mhz": 2250.0,
+  "gpu_power_w": 13.8,
+  "pct_any_throttle": 5,
+  "pct_thermal": 0,
+  "pct_pl1_pl2": 0,
+  "cpu_perf": 129.8,
+  "ac": [
+   "1"
+  ],
+  "saver": [
+   "0"
+  ],
+  "scheme": [
+   "Balanced"
+  ],
+  "ecoqos": [
+   "0/0"
+  ]
+ },
+ {
+  "round": 6,
+  "model": "fp16",
+  "condition": "normal round",
+  "tps": 23.99,
+  "cpu_sys": 20.4,
+  "gpu_mhz": 2250.0,
+  "gpu_tdp_mhz": 2250.0,
+  "gpu_power_w": 8.6,
+  "pct_any_throttle": 10,
+  "pct_thermal": 0,
+  "pct_pl1_pl2": 0,
+  "cpu_perf": 131.6,
+  "ac": [
+   "1"
+  ],
+  "saver": [
+   "0"
+  ],
+  "scheme": [
+   "Balanced"
+  ],
+  "ecoqos": [
+   "0/0"
+  ]
+ },
+ {
+  "round": 6,
+  "model": "gptq-int4-l1down-rtn-int4",
+  "condition": "normal round",
+  "tps": 63.66,
+  "cpu_sys": 23.8,
+  "gpu_mhz": 2250.0,
+  "gpu_tdp_mhz": 2250.0,
+  "gpu_power_w": 13.6,
+  "pct_any_throttle": 13,
+  "pct_thermal": 0,
+  "pct_pl1_pl2": 0,
+  "cpu_perf": 117.2,
+  "ac": [
+   "1"
+  ],
+  "saver": [
+   "0"
+  ],
+  "scheme": [
+   "Balanced"
+  ],
+  "ecoqos": [
+   "0/0"
+  ]
+ },
+ {
+  "round": 6,
+  "model": "gptq-int4",
+  "condition": "normal round",
+  "tps": 63.85,
+  "cpu_sys": 25.9,
+  "gpu_mhz": 2250.0,
+  "gpu_tdp_mhz": 2250.0,
+  "gpu_power_w": 13.6,
+  "pct_any_throttle": 10,
+  "pct_thermal": 0,
+  "pct_pl1_pl2": 0,
+  "cpu_perf": 114.5,
+  "ac": [
+   "1"
+  ],
+  "saver": [
+   "0"
+  ],
+  "scheme": [
+   "Balanced"
+  ],
+  "ecoqos": [
+   "0/0"
+  ]
+ },
+ {
+  "round": 11,
+  "model": "rtn-int4",
+  "condition": "baseline (after r10 crash)",
+  "tps": 58.25,
+  "cpu_sys": 28.4,
+  "gpu_mhz": 2250.0,
+  "gpu_tdp_mhz": 2250.0,
+  "gpu_power_w": 12.8,
+  "pct_any_throttle": 14,
+  "pct_thermal": 0,
+  "pct_pl1_pl2": 0,
+  "cpu_perf": 103.2,
+  "ac": [
+   "1"
+  ],
+  "saver": [
+   "0"
+  ],
+  "scheme": [
+   "Balanced"
+  ],
+  "ecoqos": [
+   "0/0"
+  ]
+ },
+ {
+  "round": 12,
+  "model": "rtn-int4",
+  "condition": "pinned to P-cores",
+  "tps": 58.34,
+  "cpu_sys": 52.6,
+  "gpu_mhz": 2250.0,
+  "gpu_tdp_mhz": 2250.0,
+  "gpu_power_w": 13.1,
+  "pct_any_throttle": 10,
+  "pct_thermal": 0,
+  "pct_pl1_pl2": 0,
+  "cpu_perf": 104.6,
+  "ac": [
+   "1"
+  ],
+  "saver": [
+   "0"
+  ],
+  "scheme": [
+   "Balanced"
+  ],
+  "ecoqos": [
+   ""
+  ]
+ },
+ {
+  "round": 6,
+  "model": "rtn-int4",
+  "condition": "normal round",
+  "tps": 63.68,
+  "cpu_sys": 25.9,
+  "gpu_mhz": 2250.0,
+  "gpu_tdp_mhz": 2250.0,
+  "gpu_power_w": 13.6,
+  "pct_any_throttle": 12,
+  "pct_thermal": 0,
+  "pct_pl1_pl2": 0,
+  "cpu_perf": 111.9,
+  "ac": [
+   "1"
+  ],
+  "saver": [
+   "0"
+  ],
+  "scheme": [
+   "Balanced"
+  ],
+  "ecoqos": [
+   "0/0"
+  ]
+ },
+ {
+  "round": 7,
+  "model": "rtn-int4",
+  "condition": "baseline",
+  "tps": 62.54,
+  "cpu_sys": 25.6,
+  "gpu_mhz": 2250.0,
+  "gpu_tdp_mhz": 2250.0,
+  "gpu_power_w": 13.4,
+  "pct_any_throttle": 15,
+  "pct_thermal": 0,
+  "pct_pl1_pl2": 0,
+  "cpu_perf": 120.4,
+  "ac": [
+   "1"
+  ],
+  "saver": [
+   "0"
+  ],
+  "scheme": [
+   "Balanced"
+  ],
+  "ecoqos": [
+   "0/0"
+  ]
+ },
+ {
+  "round": 8,
+  "model": "rtn-int4",
+  "condition": "+2 CPU-only threads",
+  "tps": 63.39,
+  "cpu_sys": 32.8,
+  "gpu_mhz": 2250.0,
+  "gpu_tdp_mhz": 2250.0,
+  "gpu_power_w": 13.2,
+  "pct_any_throttle": 20,
+  "pct_thermal": 0,
+  "pct_pl1_pl2": 0,
+  "cpu_perf": 136.8,
+  "ac": [
+   "1"
+  ],
+  "saver": [
+   "0"
+  ],
+  "scheme": [
+   "Balanced"
+  ],
+  "ecoqos": [
+   "",
+   "0/0"
+  ]
+ },
+ {
+  "round": 9,
+  "model": "rtn-int4",
+  "condition": "+2 DRAM-copy threads",
+  "tps": 46.06,
+  "cpu_sys": 36.7,
+  "gpu_mhz": 2250.0,
+  "gpu_tdp_mhz": 2250.0,
+  "gpu_power_w": 11.7,
+  "pct_any_throttle": 14,
+  "pct_thermal": 0,
+  "pct_pl1_pl2": 0,
+  "cpu_perf": 106.8,
+  "ac": [
+   "1"
+  ],
+  "saver": [
+   "0"
+  ],
+  "scheme": [
+   "Balanced"
+  ],
+  "ecoqos": [
+   "0/0"
+  ]
+ },
+ {
+  "round": 6,
+  "model": "rtn-int8",
+  "condition": "normal round",
+  "tps": 40.56,
+  "cpu_sys": 22.6,
+  "gpu_mhz": 2250.0,
+  "gpu_tdp_mhz": 2250.0,
+  "gpu_power_w": 10.8,
+  "pct_any_throttle": 15,
+  "pct_thermal": 0,
+  "pct_pl1_pl2": 0,
+  "cpu_perf": 123.9,
+  "ac": [
+   "1"
+  ],
+  "saver": [
+   "0"
+  ],
+  "scheme": [
+   "Balanced"
+  ],
+  "ecoqos": [
+   "0/0"
+  ]
+ }
+]

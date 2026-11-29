@@ -1,0 +1,62 @@
+minute_local,category,events
+2026-11-25T19:21,Storage management,2
+2026-11-25T19:22,Store/AppX install,89
+2026-11-25T19:23,Store/AppX install,14
+2026-11-25T19:23,Windows Update,1
+2026-11-25T19:28,Store/AppX install,4
+2026-11-25T19:33,Store/AppX install,2
+2026-11-25T19:36,Storage management,2
+2026-11-25T19:37,Store/AppX install,2
+2026-11-25T19:38,Store/AppX install,1
+2026-11-25T19:49,Storage management,65
+2026-11-25T19:51,BITS,5
+2026-11-25T19:51,Storage management,2
+2026-11-25T19:52,Store/AppX install,2
+2026-11-25T19:53,Store/AppX install,1
+2026-11-25T19:57,BITS,4
+2026-11-25T19:57,Store/AppX install,4
+2026-11-25T19:58,Intel graphics/display,1
+2026-11-25T19:58,Kernel-Power/thermal,2
+2026-11-25T19:58,Store/AppX install,35
+2026-11-25T19:59,Error reporting,10
+2026-11-25T19:59,Kernel-Power/thermal,2
+2026-11-25T19:59,Store/AppX install,43
+2026-11-25T19:59,Windows Update,2
+2026-11-25T23:16,BITS,7
+2026-11-25T23:16,Error reporting,42
+2026-11-25T23:16,Intel graphics/display,1
+2026-11-25T23:16,Kernel-Power/thermal,4
+2026-11-25T23:16,Storage management,2
+2026-11-25T23:16,Store/AppX install,261
+2026-11-25T23:17,BITS,10
+2026-11-25T23:17,Storage management,28
+2026-11-25T23:17,Store/AppX install,2
+2026-11-25T23:18,BITS,54
+2026-11-25T23:18,Storage management,277
+2026-11-25T23:19,Storage management,1463
+2026-11-25T23:20,Storage management,111
+2026-11-25T23:20,Store/AppX install,4
+2026-11-25T23:21,BITS,6
+2026-11-25T23:22,BITS,15
+2026-11-25T23:22,Defender/McAfee,1
+2026-11-25T23:22,Error reporting,25
+2026-11-25T23:23,Defender/McAfee,1
+2026-11-25T23:23,Storage management,2
+2026-11-25T23:24,Store/AppX install,2
+2026-11-25T23:25,Store/AppX install,1
+2026-11-25T23:26,Store/AppX install,5
+2026-11-25T23:31,Store/AppX install,851
+2026-11-25T23:32,Store/AppX install,82
+2026-11-25T23:32,Windows Update,3
+2026-11-25T23:33,Store/AppX install,25
+2026-11-25T23:33,Windows Update,2
+2026-11-25T23:34,Store/AppX install,299
+2026-11-25T23:35,Store/AppX install,132
+2026-11-25T23:35,Windows Update,3
+2026-11-25T23:36,Store/AppX install,2
+2026-11-25T23:37,Store/AppX install,1
+2026-11-25T23:38,Storage management,2
+2026-11-25T23:38,Store/AppX install,4
+2026-11-25T23:40,Store/AppX install,1
+2026-11-25T23:44,Store/AppX install,4
+2026-11-25T23:49,Store/AppX install,2
