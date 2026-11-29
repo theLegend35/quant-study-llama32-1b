@@ -21,6 +21,7 @@ Hardware used for Phase 1: Dell Inspiron, Intel Core Ultra 7 155H, Intel Arc int
 - `results/`: the lm-eval result JSONs for each OpenVINO model, plus the speed JSONs. The raw progress logs are left out.
 - `diag/`: the INT4 GPTQ diagnosis scripts and notes (see `diag/FINDINGS.md`).
 - `diag/graft_l1down_int4.py`, `graft_verify.py`, `graft_inspect.py` (+ logs): build and check the pure-INT4 patched GPTQ IR (GPTQ INT4 with `layers.1.mlp.down_proj` replaced by its RTN INT4 codes and scales; 765,067,477 bytes, same graph as RTN/GPTQ). `scripts/run_patched.ps1` ran the patched-model accuracy evaluation with `--log_samples`; `scripts/keep_awake2.ps1` keeps Windows awake during runs (it cannot block an explicit sleep request).
+- `speed-repeat/`: the 25 Nov 2026 five-round speed repeat used for the paper's Table 4 (`speed_round.py`, driver `stage2.ps1`, one JSON and log per model and round, `status.txt`, and `speed_repeat_summary.json` from `paper/tools/speed_repeat_summary.py`). Order rotates each round and is reversed in even rounds; the pre-specified drop rule (system CPU > 30%) dropped nothing. Round 3 of RTN INT8 contains an application-requested sleep (19:58:57 to 23:16 local time) in its 29th timed run; see the paper's Appendix I.
 - `requirements-lock.txt`: the exact package versions in the laptop venv.
 
 The models were exported with `optimum-cli export openvino` (see `scripts/run_gptq_v2.ps1` for an example). The OpenVINO model folders are not included.
