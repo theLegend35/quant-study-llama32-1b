@@ -1,0 +1,76 @@
+{
+ "weights": "gptq-int4-l1down-rtn.npz",
+ "device": "cpu",
+ "dtype": "float32",
+ "top1_agreement": 0.9868624420401855,
+ "mean_abs_dnll": 0.02215580452892351,
+ "pass_top1": true,
+ "pass_dnll": true,
+ "per_seq": [
+  {
+   "seq": "p0_bos",
+   "top1_agree": 0.9946524064171123,
+   "mean_abs_dnll": 0.02429807304899681,
+   "max_abs_dnll": 0.12381037673572237,
+   "mean_nll_hf": 2.6834010269488155,
+   "mean_nll_ir": 2.67806317507414
+  },
+  {
+   "seq": "p1_bos",
+   "top1_agree": 0.9879518072289156,
+   "mean_abs_dnll": 0.02063386280745571,
+   "max_abs_dnll": 0.07775853295911261,
+   "mean_nll_hf": 2.9555792440823625,
+   "mean_nll_ir": 2.956361067330353
+  },
+  {
+   "seq": "p2_bos",
+   "top1_agree": 0.987012987012987,
+   "mean_abs_dnll": 0.02062383857379373,
+   "max_abs_dnll": 0.09453513245169631,
+   "mean_nll_hf": 2.0047419538517905,
+   "mean_nll_ir": 2.008709399753538
+  },
+  {
+   "seq": "p3_bos",
+   "top1_agree": 0.9865771812080537,
+   "mean_abs_dnll": 0.01850590805261592,
+   "max_abs_dnll": 0.10527841184864428,
+   "mean_nll_hf": 2.262667818446949,
+   "mean_nll_ir": 2.259802438520641
+  },
+  {
+   "seq": "p4_bos",
+   "top1_agree": 0.9867549668874173,
+   "mean_abs_dnll": 0.019801257232671895,
+   "max_abs_dnll": 0.1090067202237961,
+   "mean_nll_hf": 1.7453676955380908,
+   "mean_nll_ir": 1.7457029507547304
+  },
+  {
+   "seq": "p5_bos",
+   "top1_agree": 0.9852941176470589,
+   "mean_abs_dnll": 0.028113517778477874,
+   "max_abs_dnll": 0.1720687983300344,
+   "mean_nll_hf": 3.175581872394936,
+   "mean_nll_ir": 3.174698806301089
+  },
+  {
+   "seq": "p0_nobos",
+   "top1_agree": 0.9946236559139785,
+   "mean_abs_dnll": 0.0223378397855116,
+   "max_abs_dnll": 0.19187415745163605,
+   "mean_nll_hf": 2.659513695722969,
+   "mean_nll_ir": 2.6598764802108676
+  },
+  {
+   "seq": "p1_nobos",
+   "top1_agree": 0.9696969696969697,
+   "mean_abs_dnll": 0.02302383196309916,
+   "max_abs_dnll": 0.146521567059839,
+   "mean_nll_hf": 2.994958247997308,
+   "mean_nll_ir": 2.9884163076952017
+  }
+ ],
+ "PASS": true
+}

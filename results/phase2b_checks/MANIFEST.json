@@ -1,0 +1,20 @@
+{
+    "awq-int4":  {
+                     "all_roundtrips_bit_exact":  true,
+                     "ir_dir":  "models\\ov-awq-int4",
+                     "sha256":  "dbbfb79c5797fbf95881403f2b52ce817d68cb70e0154ad168569e6357570e49",
+                     "bytes":  765037810
+                 },
+    "gptq-int4":  {
+                      "all_roundtrips_bit_exact":  true,
+                      "ir_dir":  "models\\ov-gptq-int4",
+                      "sha256":  "e6b8e480383da2aeb3d1714361e4ff5bdd110cac9a284f90682bbff8b93f9d15",
+                      "bytes":  765037810
+                  },
+    "gptq-int4-l1down-rtn":  {
+                                 "all_roundtrips_bit_exact":  true,
+                                 "ir_dir":  "models\\ov-gptq-int4-l1down-rtn-int4",
+                                 "sha256":  "8e2328fa89920714874ae1fb42da104ac39288d7191fe2e11ca2c0dec11a3824",
+                                 "bytes":  765037810
+                             }
+}

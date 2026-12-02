@@ -1,0 +1,76 @@
+{
+ "weights": "rtn-int4-control.npz",
+ "device": "cpu",
+ "dtype": "float32",
+ "top1_agreement": 0.9930448222565688,
+ "mean_abs_dnll": 0.023135563018232993,
+ "pass_top1": true,
+ "pass_dnll": true,
+ "per_seq": [
+  {
+   "seq": "p0_bos",
+   "top1_agree": 0.9946524064171123,
+   "mean_abs_dnll": 0.023153294355688504,
+   "max_abs_dnll": 0.1771239447539834,
+   "mean_nll_hf": 2.6956270749835998,
+   "mean_nll_ir": 2.6969980765197556
+  },
+  {
+   "seq": "p1_bos",
+   "top1_agree": 1.0,
+   "mean_abs_dnll": 0.028353488909307854,
+   "max_abs_dnll": 0.16445069786007238,
+   "mean_nll_hf": 3.0134917705541024,
+   "mean_nll_ir": 3.018979925674119
+  },
+  {
+   "seq": "p2_bos",
+   "top1_agree": 0.987012987012987,
+   "mean_abs_dnll": 0.02137505394631075,
+   "max_abs_dnll": 0.1396385613658211,
+   "mean_nll_hf": 2.1054417166402875,
+   "mean_nll_ir": 2.107148345110008
+  },
+  {
+   "seq": "p3_bos",
+   "top1_agree": 0.9932885906040269,
+   "mean_abs_dnll": 0.02047501075195436,
+   "max_abs_dnll": 0.14026938312900228,
+   "mean_nll_hf": 2.2541201538909443,
+   "mean_nll_ir": 2.2550287874421486
+  },
+  {
+   "seq": "p4_bos",
+   "top1_agree": 1.0,
+   "mean_abs_dnll": 0.01948492881496614,
+   "max_abs_dnll": 0.10071458222660112,
+   "mean_nll_hf": 1.7688008145433498,
+   "mean_nll_ir": 1.7715110731709078
+  },
+  {
+   "seq": "p5_bos",
+   "top1_agree": 0.9926470588235294,
+   "mean_abs_dnll": 0.025550568105571332,
+   "max_abs_dnll": 0.1413792085127703,
+   "mean_nll_hf": 3.0811093898119593,
+   "mean_nll_ir": 3.086250224499902
+  },
+  {
+   "seq": "p0_nobos",
+   "top1_agree": 0.9946236559139785,
+   "mean_abs_dnll": 0.02342191540008298,
+   "max_abs_dnll": 0.20762458660798444,
+   "mean_nll_hf": 2.7101066091767496,
+   "mean_nll_ir": 2.707632044019187
+  },
+  {
+   "seq": "p1_nobos",
+   "top1_agree": 0.9818181818181818,
+   "mean_abs_dnll": 0.02293915548199128,
+   "max_abs_dnll": 0.12712615987729947,
+   "mean_nll_hf": 3.0856849571171927,
+   "mean_nll_ir": 3.087154069235408
+  }
+ ],
+ "PASS": true
+}
