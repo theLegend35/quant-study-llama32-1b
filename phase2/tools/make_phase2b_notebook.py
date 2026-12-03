@@ -33,7 +33,7 @@ out.append(md("""# Phase 2b: LoRA on GPTQ INT4, AWQ INT4 and patched-GPTQ INT4 (
 
 **Frozen bases:** the integer codes and FP16 scales were constant-folded out of the Phase 1 OpenVINO IRs on the laptop (`phase2/tools/extract_ov_int4.py`) and are dequantized here, so the weight values are exactly the Phase 1 values. Nothing is re-quantized on Colab.
 
-**Before running (upload to `MyDrive/quant-study-lora/weights2b/`):** `gptq-int4.npz`, `awq-int4.npz`, `gptq-int4-l1down-rtn.npz`, `MANIFEST.json`, and `ref_<base>.json` for each base (from `ir_logits_check.py ir` on the laptop).
+**Before running (upload to `MyDrive/quant-study-lora/weights2b/`):** the contents of `UPLOAD_CHUNKS` — the ~100 MiB parts (`<name>.npz.part000`, ...), `chunks_manifest.json`, `MANIFEST.json`, and `ref_<base>.json` for each base. A cell after Drive mount reassembles each `.npz` onto `/content/weights2b/` and checks the SHA-256 against `MANIFEST.json`.
 Accept the Llama licence with your own account and keep the token in the Colab secret `HF_TOKEN` (never paste it in a cell).
 **Order:** run top to bottom; the pre-training checks (section 5c/6) must pass before the training cell. Evaluation uses batch size **11** and logs per-question results in one pass."""))
 out += [kp(1), kp(2), kp(3), kp(4)]
@@ -42,13 +42,37 @@ c5 = rep(c5, '"bases": ["fp16", "int8-rtn", "int4-rtn"],', '"bases": ["gptq-int4
 c5 = rep(c5, '"eval_batch_size": "auto",', '"eval_batch_size": 11,')
 c5 = rep(c5, '    "drive_root": "/content/drive/MyDrive/quant-study-lora",', '    "drive_root": "/content/drive/MyDrive/quant-study-lora",\n    "weights_subdir": "weights2b",     # folded IR codes + scales (npz), MANIFEST.json, reference logits')
 c5 += '\nEXPECTED_DATA_SHA1 = "%s"\nEXPECTED_TRAIN_TOKENS = %d\n' % (SHA, NTOK)
-c5k = kp(5); c5k["source"] = c5.splitlines(True); out += [kp(6), kp(7), kp(8), kp(9), kp(10)]
-out.insert(len(out) - 5, c5k)       # CONFIG goes where cell 5 was (after cell 4)
+c5k = kp(5); c5k["source"] = c5.splitlines(True)
+reasm_src = open(os.path.join(HERE, "reassemble_weights.py")).read()
+reasm_md = md(
+    "## 3b. Reassemble the weight chunks onto the Colab disk\n"
+    "The three `.npz` files are each about 730 MiB and failed to upload in one piece, so they were split into ~100 MiB binary parts (`gptq-int4.npz.part000`, ...). Upload **everything** in `UPLOAD_CHUNKS` to `MyDrive/quant-study-lora/weights2b/`: the parts, `chunks_manifest.json`, `MANIFEST.json`, and the three `ref_*.json` files.\n"
+    "This cell writes the reassembled `.npz` files to `/content/weights2b/`, checks each SHA-256 against `MANIFEST.json`, and copies the small files there too. If a part is missing, it lists the names and stops. The rest of the notebook reads those local files."
+)
+reasm_cell = (
+    "from pathlib import Path as _P\n"
+    "import sys\n"
+    "_P('/content/tools').mkdir(parents=True, exist_ok=True)\n"
+    "_P('/content/tools/reassemble_weights.py').write_text(%r)\n"
+    "if '/content/tools' not in sys.path:\n"
+    "    sys.path.insert(0, '/content/tools')\n"
+    "import reassemble_weights as rw\n"
+    "\n"
+    "DRIVE_WEIGHTS = _P(CONFIG['drive_root']) / CONFIG['weights_subdir']\n"
+    "WEIGHTS_DIR = _P('/content/weights2b')\n"
+    "print('reading chunks from', DRIVE_WEIGHTS)\n"
+    "print('writing .npz to', WEIGHTS_DIR)\n"
+    "rw.reassemble_from_chunks(DRIVE_WEIGHTS, WEIGHTS_DIR)\n"
+    "print('WEIGHTS_DIR ->', WEIGHTS_DIR)\n"
+) % reasm_src
+out += [c5k, kp(6), kp(7), reasm_md, code(reasm_cell), kp(8), kp(9), kp(10)]
 c11 = kp(11); out.append(c11)
 out.append(md("## 5b. Frozen bases from the folded IR codes and scales (replaces `load_base` for the three new bases)\nThe two modules below are the same files as `phase2/tools/ov_int4_io.py` and `phase2/tools/ir_logits_check.py` (inlined so the notebook is self-contained)."))
 out.append(code("from pathlib import Path as _P\n_P('/content/tools').mkdir(exist_ok=True)\n_P('/content/tools/ov_int4_io.py').write_text(%r)\n_P('/content/tools/ir_logits_check.py').write_text(%r)\nimport sys\nif '/content/tools' not in sys.path: sys.path.insert(0, '/content/tools')\nimport ov_int4_io, ir_logits_check\nprint('tools written')\n" % (io_src, chk_src)))
 out.append(code('''import hashlib
-WEIGHTS_DIR = DRIVE / CONFIG["weights_subdir"]
+# WEIGHTS_DIR is /content/weights2b, set by the reassembly cell (section 3b).
+if "WEIGHTS_DIR" not in globals() or not (WEIGHTS_DIR / "MANIFEST.json").exists():
+    raise RuntimeError("run the 'reassemble the weight chunks' cell first (section 3b)")
 NEW_BASES = list(CONFIG["bases"])
 MANIFEST = json.loads((WEIGHTS_DIR / "MANIFEST.json").read_text())      # {base: {"sha256":..., "bytes":...}} from the laptop
 _sha_cache = {}
